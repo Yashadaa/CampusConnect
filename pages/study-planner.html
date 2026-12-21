@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner | CampusConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>CampusConnect</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="study-planner.html" class="active">Study Planner</a>
+            <a href="calendar.html">Submission Calendar</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="study-materials.html">Study Materials</a>
+            <a href="ai-assistant.html">AI Study Assistant</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="progress.html">Progress Tracker</a>
+        </nav>
+
+        <a href="../index.html" class="logout-btn">Logout</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Study Planner</h1>
+                <p>Plan your study sessions and stay organised.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <h2>My Weekly Study Schedule</h2>
+                <p>Create and manage your personal study sessions.</p>
+            </div>
+
+            <div class="planner-container">
+
+                <div class="planner-form">
+                    <h3>Add a Study Session</h3>
+
+                    <form id="study-form">
+
+                        <div class="form-group">
+                            <label for="study-subject">Subject</label>
+                            <input
+                                type="text"
+                                id="study-subject"
+                                placeholder="e.g. Cloud Computing"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="study-day">Day</label>
+                            <select id="study-day" required>
+                                <option value="">Select day</option>
+                                <option>Monday</option>
+                                <option>Tuesday</option>
+                                <option>Wednesday</option>
+                                <option>Thursday</option>
+                                <option>Friday</option>
+                                <option>Saturday</option>
+                                <option>Sunday</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="study-time">Time</label>
+                            <input type="time" id="study-time" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="study-duration">Duration (minutes)</label>
+                            <input
+                                type="number"
+                                id="study-duration"
+                                min="15"
+                                placeholder="e.g. 60"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="planner-add-btn">
+                            Add Study Session
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="planner-sessions">
+                    <h3>My Weekly Schedule</h3>
+                    <div id="study-session-list"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

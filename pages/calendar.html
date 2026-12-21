@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Calendar | CampusConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>CampusConnect</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="study-planner.html">Study Planner</a>
+            <a href="calendar.html" class="active">Submission Calendar</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="study-materials.html">Study Materials</a>
+            <a href="ai-assistant.html">AI Study Assistant</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="progress.html">Progress Tracker</a>
+        </nav>
+
+        <a href="../index.html" class="logout-btn">Logout</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Submission Calendar</h1>
+                <p>Keep track of your assignments and submission deadlines.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>My Academic Calendar</h2>
+                <p>Never miss an important deadline.</p>
+            </div>
+
+            <div class="calendar-container">
+
+                <div class="calendar-header">
+                    <button id="prev-month">❮</button>
+                    <h3 id="calendar-month"></h3>
+                    <button id="next-month">❯</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+
+                <div id="calendar-grid" class="calendar-grid"></div>
+
+            </div>
+
+            <div class="deadline-section">
+                <h3>Add Submission Deadline</h3>
+
+                <form id="deadline-form">
+                    <input
+                        type="text"
+                        id="deadline-title"
+                        placeholder="Assignment or project name"
+                        required
+                    >
+
+                    <input type="date" id="deadline-date" required>
+
+                    <button type="submit">Add Deadline</button>
+                </form>
+
+                <h3>Upcoming Deadlines</h3>
+                <div id="deadline-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments | CampusConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>CampusConnect</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="study-planner.html">Study Planner</a>
+            <a href="calendar.html">Submission Calendar</a>
+            <a href="assignments.html" class="active">Assignments</a>
+            <a href="study-materials.html">Study Materials</a>
+            <a href="ai-assistant.html">AI Study Assistant</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="progress.html">Progress Tracker</a>
+        </nav>
+
+        <a href="../index.html" class="logout-btn">Logout</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Assignments</h1>
+                <p>Organise your academic tasks and track your submissions.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <h2>Assignment Manager</h2>
+                <p>Keep all your assignments in one place.</p>
+            </div>
+
+            <div class="assignment-container">
+
+                <form id="assignment-form">
+                    <input
+                        type="text"
+                        id="assignment-title"
+                        placeholder="Enter assignment title"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="assignment-subject"
+                        placeholder="Enter subject"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="assignment-date"
+                        required
+                    >
+
+                    <button type="submit">Add Assignment</button>
+                </form>
+
+                <div id="assignment-list"></div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

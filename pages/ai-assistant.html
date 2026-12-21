@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant | CampusConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>CampusConnect</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="study-planner.html">Study Planner</a>
+            <a href="calendar.html">Submission Calendar</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="study-materials.html">Study Materials</a>
+            <a href="ai-assistant.html" class="active">AI Study Assistant</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="progress.html">Progress Tracker</a>
+        </nav>
+
+        <a href="../index.html" class="logout-btn">Logout</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>AI Study Assistant</h1>
+                <p>Your learning companion for Computer Science.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <h2>Ask Your Study Assistant</h2>
+                <p>Ask questions about programming, technology and computer science.</p>
+            </div>
+
+            <div class="ai-chat-container">
+
+                <div class="chat-box" id="chat-box">
+                    <div class="bot-message">
+                        Hi! I'm your CampusConnect Study Assistant.
+                        Ask me a Computer Science question!
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Type your question..."
+                    >
+
+                    <button id="send-btn">Send</button>
+                </div>
+
+                <button id="clear-btn" class="clear-chat-btn">
+                    Clear Chat
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/ai-assistant.js"></script>
+
+</body>
+</html>

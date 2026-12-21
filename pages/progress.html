@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker | CampusConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>CampusConnect</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="study-planner.html">Study Planner</a>
+            <a href="calendar.html">Submission Calendar</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="study-materials.html">Study Materials</a>
+            <a href="ai-assistant.html">AI Study Assistant</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="progress.html" class="active">Progress Tracker</a>
+        </nav>
+
+        <a href="../index.html" class="logout-btn">Logout</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Progress</h1>
+                <p>Track your learning achievements and study consistency.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Learning Progress Tracker</h2>
+                <p>See how much you have accomplished.</p>
+            </div>
+
+            <div class="progress-container">
+
+                <div class="progress-card">
+                    <h3>Completed Study Sessions</h3>
+                    <p id="completed-sessions">0</p>
+                </div>
+
+                <div class="progress-card">
+                    <h3>Completed Assignments</h3>
+                    <p id="completed-assignments">0</p>
+                </div>
+
+                <div class="progress-card">
+                    <h3>Overall Progress</h3>
+                    <p id="overall-progress">0%</p>
+
+                    <div class="progress-bar">
+                        <div id="progress-fill"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/progress.js"></script>
+
+</body>
+</html>

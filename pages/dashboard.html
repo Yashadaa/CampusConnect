@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusConnect</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>CampusConnect</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="study-planner.html">Study Planner</a>
+            <a href="calendar.html">Submission Calendar</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="study-materials.html">Study Materials</a>
+            <a href="ai-assistant.html">AI Study Assistant</a>
+            <a href="reminders.html">Reminders</a>
+            <a href="progress.html">Progress Tracker</a>
+        </nav>
+
+        <a href="../index.html" class="logout-btn">
+            ← Back to Home
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h2>Student Dashboard</h2>
+
+            <div class="student-profile">
+                <span>Welcome, Student</span>
+                <div class="profile-circle">S</div>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <h1>Welcome to CampusConnect!</h1>
+            <p>Your academic and campus life, all in one place.</p>
+        </section>
+
+        <!-- DASHBOARD CARDS -->
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <div class="card-icon">📋</div>
+                <h3>My Tasks</h3>
+                <p>Stay organized with your academic activities.</p>
+                <a href="assignments.html">View Tasks →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">📢</div>
+                <h3>Announcements</h3>
+                <p>Stay informed about important updates.</p>
+                <a href="#announcements">View Updates →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">📚</div>
+                <h3>Study Materials</h3>
+                <p>Access your Computer Science learning resources.</p>
+                <a href="study-materials.html">Explore Resources →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">📅</div>
+                <h3>Submission Calendar</h3>
+                <p>Keep track of important academic deadlines.</p>
+                <a href="calendar.html">View Calendar →</a>
+            </div>
+
+        </section>
+
+        <!-- RECENT ACTIVITY AND TASKS -->
+        <section class="dashboard-details">
+
+            <div class="detail-card" id="activity">
+
+                <h2>Recent Activity</h2>
+                <p class="detail-subtitle">Your latest campus updates</p>
+
+                <div class="activity-item">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <h4>Welcome to CampusConnect</h4>
+                        <p>Explore your student dashboard.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <h4>Technofest 2026–27</h4>
+                        <p>Check out the campus competition announcement.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <h4>Student Resources</h4>
+                        <p>Your learning resources section is available.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="detail-card" id="tasks">
+
+                <h2>Upcoming Tasks</h2>
+                <p class="detail-subtitle">Keep track of your activities</p>
+
+                <div class="task-item">
+                    <input type="checkbox">
+                    <label>Explore the student dashboard</label>
+                </div>
+
+                <div class="task-item">
+                    <input type="checkbox">
+                    <label>Check latest announcements</label>
+                </div>
+
+                <div class="task-item">
+                    <input type="checkbox">
+                    <label>Explore academic resources</label>
+                </div>
+
+                <div class="task-item">
+                    <input type="checkbox">
+                    <label>Review upcoming deadlines</label>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section class="dashboard-announcements" id="announcements">
+
+            <div class="announcement-heading">
+                <div>
+                    <h2>Campus Announcements</h2>
+                    <p>Stay updated with important information.</p>
+                </div>
+
+                <span class="announcement-count">3 Updates</span>
+            </div>
+
+            <div class="dashboard-notice">
+
+                <div class="notice-top">
+                    <span class="notice-category">TECHNOFEST</span>
+                    <span class="notice-status">Featured</span>
+                </div>
+
+                <h3>Technofest 2026–27</h3>
+
+                <p>
+                    Explore activities and competitions organized by
+                    the Department of Computer Science.
+                </p>
+
+            </div>
+
+            <div class="dashboard-notice">
+
+                <div class="notice-top">
+                    <span class="notice-category">COMPETITION</span>
+                </div>
+
+                <h3>AI-Powered Web Design & Prompt Engineering Challenge</h3>
+
+                <p>
+                    Showcase your creativity and web development skills
+                    through the competition.
+                </p>
+
+                <p class="notice-deadline">
+                    Submission Deadline: 22 December 2026, 5 PM
+                </p>
+
+            </div>
+
+            <div class="dashboard-notice">
+
+                <div class="notice-top">
+                    <span class="notice-category">IMPORTANT</span>
+                </div>
+
+                <h3>Project Submission Requirements</h3>
+
+                <p>
+                    Prepare your live website URL, public GitHub
+                    repository, screenshots and prompt log.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
