@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard | CampusConnect</title>
+    <title>Student Dashboard | TrackLock</title>
     <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 
@@ -16,7 +16,7 @@
     <aside class="sidebar">
 
         <div class="sidebar-logo">
-            <h2>CampusConnect</h2>
+            <h2>TrackLock</h2>
         </div>
 
         <nav class="sidebar-nav">
@@ -40,17 +40,25 @@
     <main class="dashboard-main">
 
         <header class="dashboard-header">
-            <h2>Student Dashboard</h2>
+          <div class="header-left">
+          <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="true">
+            ☰
+          </button>
 
-            <div class="student-profile">
-                <span>Welcome, Student</span>
-                <div class="profile-circle">S</div>
-            </div>
-        </header>
+        <h2>Student Dashboard</h2>
+    </div>
+
+    <div class="student-profile">
+        <span>Welcome, Student</span>
+        <div class="profile-circle">S</div>
+    </div>
+         </header>
 
         <!-- WELCOME -->
         <section class="welcome-section">
-            <h1>Welcome to CampusConnect!</h1>
+            <h1>Welcome to TrackLock!</h1>
             <p>Your academic and campus life, all in one place.</p>
         </section>
 
@@ -98,7 +106,7 @@
                 <div class="activity-item">
                     <span class="activity-dot"></span>
                     <div>
-                        <h4>Welcome to CampusConnect</h4>
+                        <h4>Welcome to TrackLock</h4>
                         <p>Explore your student dashboard.</p>
                     </div>
                 </div>
@@ -217,6 +225,6 @@
     </main>
 
 </div>
-
+<script src="../js/main.js"></script>
 </body>
 </html>

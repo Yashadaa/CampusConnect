@@ -1429,3 +1429,72 @@ body {
     background: #FCE8E8;
     color: #B42318;
 }
+/* COLLAPSIBLE SIDEBAR */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    transition: width 0.3s ease, min-width 0.3s ease,
+                flex-basis 0.3s ease, padding 0.3s ease;
+    overflow: hidden;
+}
+
+.dashboard-layout.sidebar-collapsed .sidebar {
+    width: 0;
+    min-width: 0;
+    flex-basis: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu-toggle {
+    background: #176477;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background: #124D5C;
+}
+
+@media (max-width: 700px) {
+    .dashboard-layout {
+        position: relative;
+    }
+
+    .dashboard-layout .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 260px;
+        min-width: 260px;
+        z-index: 1000;
+        transition: transform 0.3s ease;
+    }
+
+    .dashboard-layout.sidebar-collapsed .sidebar {
+        width: 260px;
+        min-width: 260px;
+        padding: 28px 18px;
+        transform: translateX(-100%);
+    }
+}
