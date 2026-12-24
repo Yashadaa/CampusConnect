@@ -12,8 +12,19 @@
 
 <div class="dashboard-layout">
 
+    <!-- HAMBURGER MENU -->
+    <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="true"
+        aria-controls="sidebar">
+        ☰
+    </button>
+
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-logo">
             <h2>TrackLock</h2>
@@ -39,22 +50,19 @@
     <!-- MAIN CONTENT -->
     <main class="dashboard-main">
 
+        <!-- HEADER -->
         <header class="dashboard-header">
-          <div class="header-left">
-          <button class="menu-toggle" id="menu-toggle"
-                aria-label="Toggle navigation"
-                aria-expanded="true">
-            ☰
-          </button>
 
-        <h2>Student Dashboard</h2>
-    </div>
+            <div class="header-left">
+                <h2>Student Dashboard</h2>
+            </div>
 
-    <div class="student-profile">
-        <span>Welcome, Student</span>
-        <div class="profile-circle">S</div>
-    </div>
-         </header>
+            <div class="student-profile">
+                <span>Welcome, Student</span>
+                <div class="profile-circle">S</div>
+            </div>
+
+        </header>
 
         <!-- WELCOME -->
         <section class="welcome-section">
@@ -225,6 +233,8 @@
     </main>
 
 </div>
+
 <script src="../js/main.js"></script>
+
 </body>
 </html>

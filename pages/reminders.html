@@ -8,11 +8,24 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
 </head>
+
 <body class="dashboard-page">
 
 <div class="dashboard-layout">
 
-    <aside class="sidebar">
+    <!-- HAMBURGER BUTTON -->
+    <button type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="true"
+        aria-controls="sidebar">
+        ☰
+    </button>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
         <div class="sidebar-logo">
             <h2>TrackLock</h2>
         </div>
@@ -29,8 +42,10 @@
         </nav>
 
         <a href="../index.html" class="logout-btn">Logout</a>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="dashboard-main">
 
         <header class="dashboard-header">
@@ -41,6 +56,7 @@
         </header>
 
         <section class="dashboard-section">
+
             <div class="section-heading">
                 <h2>Reminder Manager</h2>
                 <p>Never forget an assignment, exam or study session.</p>
@@ -76,11 +92,14 @@
                 <div id="reminder-list"></div>
 
             </div>
+
         </section>
 
     </main>
 </div>
 
+<!-- JAVASCRIPT -->
+<script src="../js/main.js"></script>
 <script src="../js/reminders.js"></script>
 
 </body>

@@ -629,107 +629,210 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =================================
-    // STUDY MATERIALS
-    // =================================
+    
+/* =================================
+   STUDY MATERIALS
+================================= */
 
-    const materialForm = document.getElementById("material-form");
-    const materialList = document.getElementById("material-list");
+const materialForm = document.getElementById("material-form");
+const materialList = document.getElementById("material-list");
 
-    if (materialForm && materialList) {
+if (materialForm && materialList) {
 
-        let materials = [];
+    const titleInput = document.getElementById("material-title");
+    const subjectInput = document.getElementById("material-subject");
+    const fileInput = document.getElementById("material-file");
+    const linkInput = document.getElementById("material-link");
 
-        try {
-            materials = JSON.parse(
-                localStorage.getItem("studyMaterials") || "[]"
-            );
-        } catch (error) {
-            materials = [];
-        }
+    // IndexedDB for uploaded files
+    function openMaterialsDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open("TrackLockMaterialsDB", 1);
 
-        function saveMaterials() {
-            localStorage.setItem(
-                "studyMaterials",
-                JSON.stringify(materials)
-            );
-        }
+            request.onupgradeneeded = function () {
+                const db = request.result;
 
-        function displayMaterials() {
-            materialList.innerHTML = "";
+                if (!db.objectStoreNames.contains("files")) {
+                    db.createObjectStore("files", { keyPath: "id" });
+                }
+            };
 
-            if (materials.length === 0) {
-                materialList.innerHTML =
-                    '<p class="empty-planner">No study materials added yet.</p>';
-                return;
-            }
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
 
-            materials.forEach(function (material) {
+    async function saveFileMaterial(material) {
+        const db = await openMaterialsDB();
 
-                const card = document.createElement("div");
-                card.style.cssText =
-                    "background:#F4F6FA;padding:15px;border-radius:9px;margin-bottom:12px;";
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction("files", "readwrite");
+            transaction.objectStore("files").put(material);
 
-                const title = document.createElement("h4");
-                title.textContent = material.title;
+            transaction.oncomplete = () => {
+                db.close();
+                resolve();
+            };
 
-                const subject = document.createElement("p");
-                subject.textContent = "Subject: " + material.subject;
+            transaction.onerror = () => reject(transaction.error);
+        });
+    }
 
-                const link = document.createElement("a");
-                link.textContent = "Open Resource ↗";
-                link.href = material.link;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.style.cssText =
-                    "display:inline-block;margin-top:10px;color:#176477;";
+    async function getFileMaterials() {
+        const db = await openMaterialsDB();
 
-                const remove = document.createElement("button");
-                remove.textContent = "Delete";
-                remove.style.cssText =
-                    "display:block;margin-top:12px;padding:7px 12px;border:0;border-radius:6px;cursor:pointer;background:#FCE8E8;color:#B42318;";
+        return new Promise((resolve, reject) => {
+            const request = db.transaction("files")
+                .objectStore("files").getAll();
 
-                remove.onclick = function () {
-                    materials = materials.filter(
-                        item => item.id !== material.id
-                    );
+            request.onsuccess = () => {
+                db.close();
+                resolve(request.result);
+            };
 
-                    saveMaterials();
-                    displayMaterials();
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function deleteFileMaterial(id) {
+        const db = await openMaterialsDB();
+
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction("files", "readwrite");
+            transaction.objectStore("files").delete(id);
+
+            transaction.oncomplete = () => {
+                db.close();
+                resolve();
+            };
+
+            transaction.onerror = () => reject(transaction.error);
+        });
+    }
+
+    // Get old URL materials from localStorage
+    function getLinkMaterials() {
+        return JSON.parse(localStorage.getItem("studyMaterials")) || [];
+    }
+
+    // Display materials
+    async function displayMaterials() {
+        materialList.innerHTML = "";
+
+        const linkMaterials = getLinkMaterials();
+        const fileMaterials = await getFileMaterials();
+
+        function createMaterialCard(material, isFile) {
+            const card = document.createElement("div");
+            card.className = "material-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = material.title || "Untitled Material";
+
+            const subject = document.createElement("p");
+            subject.textContent = "Subject: " + (material.subject || "Not specified");
+
+            card.appendChild(heading);
+            card.appendChild(subject);
+
+            if (isFile && material.fileBlob) {
+                const viewButton = document.createElement("button");
+                viewButton.textContent = "View File";
+
+                viewButton.onclick = function () {
+                    const fileURL = URL.createObjectURL(material.fileBlob);
+                    window.open(fileURL, "_blank");
                 };
 
-                card.append(title, subject, link, remove);
-                materialList.appendChild(card);
-            });
-        }
-
-        materialForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            const title = document.getElementById("material-title").value.trim();
-            const subject = document.getElementById("material-subject").value.trim();
-            const link = document.getElementById("material-link").value.trim();
-
-            if (!title || !subject || !link) {
-                alert("Please fill in all fields.");
-                return;
+                card.appendChild(viewButton);
             }
 
-            materials.push({
-                id: Date.now().toString(),
-                title,
-                subject,
-                link
-            });
+            if (material.link) {
+                const link = document.createElement("a");
+                link.href = material.link;
+                link.textContent = "Open Resource";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                card.appendChild(link);
+            }
 
-            saveMaterials();
-            displayMaterials();
-            materialForm.reset();
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
 
-            alert("Study material added successfully!");
-        });
+            deleteButton.onclick = async function () {
+                if (!confirm("Delete this material?")) return;
 
-        displayMaterials();
+                if (isFile) {
+                    await deleteFileMaterial(material.id);
+                } else {
+                    const updated = getLinkMaterials()
+                        .filter(item => item.id !== material.id);
+
+                    localStorage.setItem("studyMaterials", JSON.stringify(updated));
+                }
+
+                displayMaterials();
+            };
+
+            card.appendChild(deleteButton);
+            materialList.appendChild(card);
+        }
+
+        linkMaterials.forEach(item => createMaterialCard(item, false));
+        fileMaterials.forEach(item => createMaterialCard(item, true));
+
+        if (linkMaterials.length === 0 && fileMaterials.length === 0) {
+            materialList.textContent = "No materials added yet.";
+        }
     }
+
+    // Add material
+    materialForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const title = titleInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const file = fileInput.files[0];
+        const link = linkInput.value.trim();
+
+        const id = Date.now().toString();
+
+        try {
+            if (file) {
+                const material = {
+                    id,
+                    title,
+                    subject,
+                    fileName: file.name,
+                    fileBlob: file,
+                    link
+                };
+
+                await saveFileMaterial(material);
+
+            } else {
+                const materials = getLinkMaterials();
+
+                materials.push({
+                    id,
+                    title,
+                    subject,
+                    link
+                });
+
+                localStorage.setItem("studyMaterials", JSON.stringify(materials));
+            }
+
+                       materialForm.reset();
+            await displayMaterials();
+
+        } catch (error) {
+            alert("Could not save the material. Please try again.");
+            console.error(error);
+        }
+    });
+
+    displayMaterials();
+}
 
 });

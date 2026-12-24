@@ -13,7 +13,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-
 /* =================================
    STUDENT DASHBOARD
 ================================= */
@@ -28,60 +27,74 @@ body {
     min-height: 100vh;
 }
 
-
 /* =================================
    LEFT SIDEBAR
 ================================= */
 
 .sidebar {
-    width: 250px;
-    min-width: 250px;
+    width: 260px;
+    min-width: 260px;
+    flex: 0 0 260px;
     min-height: 100vh;
     background-color: #151F40;
     color: white;
-    padding: 30px 20px;
+    padding: 28px 18px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    transition: width 0.3s ease, min-width 0.3s ease,
+                flex-basis 0.3s ease, padding 0.3s ease;
 }
 
 .sidebar-logo {
     font-size: 24px;
     font-weight: bold;
-    margin-bottom: 40px;
+    margin-bottom: 35px;
+    padding: 0 10px;
 }
 
-.sidebar-menu {
+.sidebar-logo h2 {
+    color: white;
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+.sidebar-menu,
+.sidebar-nav {
     display: flex;
     flex-direction: column;
     gap: 10px;
     width: 100%;
 }
 
-.sidebar-menu a {
+.sidebar-menu a,
+.sidebar-nav a {
     display: block;
     width: 100%;
     color: #D5DCE8;
     text-decoration: none;
     padding: 14px 15px;
-    border-radius: 7px;
+    border-radius: 8px;
     font-size: 14px;
     transition: 0.3s;
 }
 
 .sidebar-menu a:hover,
-.sidebar-menu a.active {
-    background-color: #47899A;
+.sidebar-menu a.active,
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background-color: #176477;
     color: white;
 }
 
-.logout-link {
+.logout-link,
+.logout-btn {
     color: #D5DCE8;
     text-decoration: none;
     margin-top: auto;
     padding: 14px;
     font-size: 14px;
 }
-
 
 /* =================================
    MAIN CONTENT
@@ -92,7 +105,6 @@ body {
     min-width: 0;
     padding: 30px;
 }
-
 
 /* =================================
    TOP HEADER
@@ -109,6 +121,12 @@ body {
 .dashboard-header h2 {
     color: #151F40;
     font-size: 24px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
 .student-profile {
@@ -131,6 +149,38 @@ body {
     font-weight: bold;
 }
 
+/* =================================
+   SIDEBAR MENU BUTTON
+================================= */
+
+.menu-toggle {
+    position: relative;
+    z-index: 1100;
+    background: #176477;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.menu-toggle:hover {
+    background: #124D5C;
+}
+
+/* =================================
+   COLLAPSIBLE SIDEBAR
+================================= */
+
+.dashboard-layout.sidebar-collapsed .sidebar {
+    width: 0;
+    min-width: 0;
+    flex-basis: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
 
 /* =================================
    WELCOME SECTION
@@ -154,7 +204,6 @@ body {
     font-size: 16px;
     line-height: 1.6;
 }
-
 
 /* =================================
    DASHBOARD CARDS
@@ -191,7 +240,7 @@ body {
 }
 
 .dashboard-card p {
-    color: #666666;
+    color: #666;
     line-height: 1.6;
     margin-bottom: 20px;
 }
@@ -202,7 +251,6 @@ body {
     font-weight: bold;
     font-size: 14px;
 }
-
 
 /* =================================
    ACTIVITY AND TASKS
@@ -274,9 +322,8 @@ body {
     height: 16px;
 }
 
-
 /* =================================
-   DASHBOARD ANNOUNCEMENTS
+   ANNOUNCEMENTS
 ================================= */
 
 .dashboard-announcements {
@@ -361,7 +408,6 @@ body {
     margin-top: 10px;
 }
 
-
 /* =================================
    ACADEMIC RESOURCES
 ================================= */
@@ -445,12 +491,12 @@ body {
     font-weight: bold;
 }
 
-
 /* =================================
-   DASHBOARD SECTION HEADINGS
+   SECTION HEADINGS
 ================================= */
 
 .dashboard-section {
+    width: 100%;
     margin-top: 35px;
     margin-bottom: 35px;
 }
@@ -472,9 +518,8 @@ body {
     line-height: 1.6;
 }
 
-
 /* =================================
-   SUBMISSION CALENDAR
+   CALENDAR
 ================================= */
 
 .calendar-container {
@@ -483,6 +528,7 @@ body {
     border-radius: 12px;
     padding: 20px;
     margin-top: 20px;
+    max-width: 850px;
 }
 
 .calendar-header {
@@ -497,6 +543,7 @@ body {
     font-size: 18px;
 }
 
+.calendar-header button,
 .calendar-nav {
     background: #DCEEF1;
     color: #356D7B;
@@ -507,10 +554,18 @@ body {
     font-size: 18px;
 }
 
+.calendar-weekdays,
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 8px;
+    text-align: center;
+}
+
+.calendar-weekdays div {
+    font-weight: bold;
+    color: #64748B;
+    padding: 10px 0;
 }
 
 .calendar-day {
@@ -522,16 +577,31 @@ body {
 }
 
 .calendar-date {
-    min-height: 65px;
-    padding: 10px;
+    min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 4px;
     background: #F4F6FA;
     border-radius: 8px;
     color: #334155;
     font-size: 14px;
 }
 
+.calendar-date.has-deadline {
+    background: #DCEEF1;
+    color: #176477;
+    font-weight: bold;
+    border: 2px solid #65AAB5;
+}
+
+.calendar-date.today {
+    outline: 2px solid #263D67;
+    font-weight: bold;
+}
+
 .calendar-deadlines {
-    margin-top: 25px;
+    margin-top: 30px;
     padding-top: 18px;
     border-top: 1px solid #E1E6ED;
 }
@@ -546,24 +616,108 @@ body {
     font-size: 14px;
 }
 
+.calendar-deadlines form,
+.deadline-section form {
+    margin: 20px 0;
+}
+
+.deadline-list-heading {
+    margin-top: 30px;
+}
+
+.calendar-event-dots {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.event-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.deadline-dot {
+    background: #176477;
+}
+
+.assignment-dot {
+    background: #E69A35;
+}
+
+.reminder-dot {
+    background: #8957C8;
+}
+
+.calendar-event-card {
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 9px;
+    background: #F4F6FA;
+    border-left: 4px solid #176477;
+}
+
+.calendar-event-card.assignment {
+    border-left-color: #E69A35;
+}
+
+.calendar-event-card.reminder {
+    border-left-color: #8957C8;
+}
+
+.calendar-event-label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #176477;
+}
+
+.calendar-event-card.assignment .calendar-event-label {
+    color: #B66C12;
+}
+
+.calendar-event-card.reminder .calendar-event-label {
+    color: #8957C8;
+}
+
+.calendar-event-card h4 {
+    margin: 7px 0;
+}
+
+.calendar-event-card p {
+    margin: 5px 0;
+}
+
+.deadline-delete-btn {
+    margin-top: 8px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #FCE8E8;
+    color: #B42318;
+}
 
 /* =================================
-   PERSONALIZED STUDY PLANNER
+   STUDY PLANNER
 ================================= */
 
 .planner-container {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 25px;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 22px;
     margin-top: 20px;
 }
 
 .planner-form,
 .planner-sessions {
-    background: #ffffff;
+    background: #FFFFFF;
     border: 1px solid #E1E6ED;
     border-radius: 12px;
-    padding: 22px;
+    padding: 24px;
+    margin-bottom: 22px;
 }
 
 .planner-form h3,
@@ -586,13 +740,15 @@ body {
 }
 
 .form-group input,
-.form-group select {
-    padding: 11px;
+.form-group select,
+.planner-form input,
+.planner-form select {
+    width: 100%;
+    padding: 12px;
     border: 1px solid #D5DCE8;
     border-radius: 8px;
     font-size: 14px;
     outline: none;
-    width: 100%;
     background: white;
 }
 
@@ -601,7 +757,8 @@ body {
     border-color: #47899A;
 }
 
-.planner-add-btn {
+.planner-add-btn,
+.planner-form button {
     width: 100%;
     padding: 12px;
     background: #47899A;
@@ -611,7 +768,6 @@ body {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .planner-add-btn:hover {
@@ -624,149 +780,69 @@ body {
     padding: 15px 0;
 }
 
-
 /* =================================
-   RESPONSIVE DESIGN
+   FEATURE CONTAINERS
 ================================= */
 
-@media (max-width: 768px) {
-
-    .dashboard-layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        min-height: auto;
-    }
-
-    .sidebar-logo {
-        margin-bottom: 20px;
-    }
-
-    .sidebar-menu {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .sidebar-menu a {
-        width: auto;
-    }
-
-    .logout-link {
-        margin-top: 20px;
-    }
-
-    .dashboard-main {
-        padding: 20px;
-    }
-
-    .dashboard-header {
-        flex-wrap: wrap;
-    }
-
-    .welcome-section {
-        padding: 25px;
-    }
-
-    .welcome-section h1 {
-        font-size: 24px;
-    }
-
-    .dashboard-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-details {
-        grid-template-columns: 1fr;
-    }
-
-    .announcement-heading,
-    .resources-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .resources-container {
-        grid-template-columns: 1fr;
-    }
-
-    .planner-container {
-        grid-template-columns: 1fr;
-    }
+.deadline-section,
+.assignment-container,
+.materials-container,
+.reminders-container {
+    background: #FFFFFF;
+    border: 1px solid #E1E6ED;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
 }
 
-@media (max-width: 480px) {
-
-    .calendar-container {
-        padding: 12px;
-    }
-
-    .calendar-grid {
-        gap: 4px;
-    }
-
-    .calendar-date {
-        min-height: 45px;
-        padding: 7px 4px;
-        font-size: 12px;
-    }
-
-    .calendar-day {
-        font-size: 11px;
-    }
-
-    .calendar-header h3 {
-        font-size: 16px;
-    }
-
-    .planner-form,
-    .planner-sessions {
-        padding: 16px;
-    }
-
-    .welcome-section {
-        padding: 20px;
-    }
+.planner-form h3,
+.planner-sessions h3,
+.deadline-section h3 {
+    color: #151F40;
+    margin-bottom: 18px;
 }
 
-/* SUBMISSION CALENDAR */
-
-.calendar-date {
-    min-height: 48px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 8px;
-    cursor: default;
+.deadline-section input,
+.assignment-container input,
+.materials-container input,
+.reminders-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #D7DEE8;
+    border-radius: 7px;
+    font-size: 14px;
 }
 
-.calendar-date.has-deadline {
-    background: #DCEEF1;
-    color: #176477;
-    font-weight: bold;
-    border: 2px solid #65AAB5;
+.deadline-section button,
+.assignment-container button,
+.materials-container button,
+.reminders-container button {
+    background: #176477;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    cursor: pointer;
 }
 
-.calendar-date.today {
-    outline: 2px solid #263D67;
-    font-weight: bold;
+#assignment-list,
+#material-list,
+#reminder-list,
+#deadline-list {
+    margin-top: 22px;
 }
 
-.calendar-deadlines {
-    margin-top: 30px;
+#assignment-list > div,
+#material-list > div,
+#reminder-list > div,
+#deadline-list > div {
+    border: 1px solid #E1E6ED;
 }
 
-.calendar-deadlines form {
-    margin: 20px 0;
-}
-
-.deadline-list-heading {
-    margin-top: 30px;
-}
-
-/* AI STUDY ASSISTANT */
+/* =================================
+   AI STUDY ASSISTANT
+================================= */
 
 .ai-chat-container {
     background: #FFFFFF;
@@ -774,6 +850,7 @@ body {
     border-radius: 12px;
     overflow: hidden;
     margin-top: 20px;
+    max-width: 850px;
 }
 
 .ai-chat-header {
@@ -824,14 +901,16 @@ body {
     margin-left: auto;
 }
 
-.ai-chat-input {
+.ai-chat-input,
+.chat-input-area {
     display: flex;
     gap: 10px;
     padding: 15px;
     border-top: 1px solid #E1E6ED;
 }
 
-.ai-chat-input input {
+.ai-chat-input input,
+#user-input {
     flex: 1;
     min-width: 0;
     padding: 12px;
@@ -840,7 +919,8 @@ body {
     outline: none;
 }
 
-.ai-chat-input button {
+.ai-chat-input button,
+#send-btn {
     background: #176477;
     color: white;
     border: none;
@@ -849,17 +929,31 @@ body {
     cursor: pointer;
 }
 
-@media (max-width: 480px) {
-    .ai-chat-input {
-        flex-wrap: wrap;
-    }
-
-    .ai-chat-input button {
-        width: 100%;
-    }
+#chat-box {
+    min-height: 350px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 18px;
+    background: #F4F6FA;
+    border-radius: 10px;
+    margin-bottom: 18px;
 }
 
-/* REMINDERS */
+.clear-chat-btn {
+    margin-top: 15px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* =================================
+   REMINDERS
+================================= */
+
+.reminders-container {
+    max-width: 850px;
+}
 
 .reminder-item {
     display: flex;
@@ -896,301 +990,10 @@ body {
     background: #FECACA;
 }
 
-/* PROGRESS TRACKER */
-
-.progress-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.progress-card {
-    background: #FFFFFF;
-    padding: 25px;
-    border: 1px solid #E1E6ED;
-    border-radius: 12px;
-}
-
-.progress-card h3 {
-    color: #64748B;
-    font-size: 15px;
-    margin-bottom: 15px;
-}
-
-.progress-card > p {
-    color: #151F40;
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.progress-bar {
-    height: 10px;
-    background: #E2E8F0;
-    border-radius: 10px;
-    margin-top: 15px;
-    overflow: hidden;
-}
-
-#progress-fill {
-    width: 0%;
-    height: 100%;
-    background: #176477;
-    border-radius: 10px;
-    transition: width 0.4s ease;
-}
-
-@media (max-width: 700px) {
-    .progress-container {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* =================================
-   SEPARATE FEATURE PAGES
+   PROGRESS TRACKER
 ================================= */
 
-.dashboard-layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-.sidebar {
-    flex-shrink: 0;
-    min-height: 100vh;
-}
-
-.dashboard-main {
-    flex: 1;
-    min-width: 0;
-    padding: 30px;
-}
-
-.dashboard-header {
-    margin-bottom: 30px;
-}
-
-.dashboard-section {
-    width: 100%;
-    margin-top: 20px;
-}
-
-.section-heading {
-    margin-bottom: 25px;
-}
-
-.section-heading h2 {
-    color: #151F40;
-    margin-bottom: 8px;
-}
-
-.section-heading p {
-    color: #64748B;
-}
-
-/* FEATURE FORMS */
-
-.planner-form,
-.planner-sessions,
-.calendar-container,
-.deadline-section,
-.assignment-container,
-.materials-container,
-.ai-chat-container,
-.reminders-container {
-    background: #FFFFFF;
-    border: 1px solid #E1E6ED;
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 22px;
-}
-
-.planner-container {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 22px;
-}
-
-.planner-form h3,
-.planner-sessions h3,
-.deadline-section h3 {
-    color: #151F40;
-    margin-bottom: 18px;
-}
-
-.planner-form input,
-.planner-form select,
-.deadline-section input,
-.assignment-container input,
-.materials-container input,
-.reminders-container input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 14px;
-    border: 1px solid #D7DEE8;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-.planner-form button,
-.deadline-section button,
-.assignment-container button,
-.materials-container button,
-.reminders-container button {
-    background: #176477;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 11px 18px;
-    cursor: pointer;
-}
-
-/* CALENDAR */
-
-.calendar-container {
-    max-width: 850px;
-}
-
-.calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.calendar-header button {
-    border: none;
-    background: #DCEEF1;
-    color: #176477;
-    padding: 9px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.calendar-weekdays,
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 8px;
-    text-align: center;
-}
-
-.calendar-weekdays div {
-    font-weight: bold;
-    color: #64748B;
-    padding: 10px 0;
-}
-
-.calendar-date {
-    min-height: 55px;
-    padding: 12px 4px;
-    background: #F4F6FA;
-    border-radius: 7px;
-}
-
-.calendar-date.today {
-    border: 2px solid #176477;
-}
-
-.calendar-date.has-deadline {
-    background: #DCEEF1;
-    color: #176477;
-    font-weight: bold;
-}
-
-.deadline-section form {
-    margin: 20px 0;
-}
-
-/* ASSIGNMENTS AND STUDY MATERIALS */
-
-#assignment-list,
-#material-list,
-#reminder-list,
-#deadline-list {
-    margin-top: 22px;
-}
-
-#assignment-list > div,
-#material-list > div,
-#reminder-list > div,
-#deadline-list > div {
-    border: 1px solid #E1E6ED;
-}
-
-/* AI STUDY ASSISTANT */
-
-.ai-chat-container {
-    max-width: 850px;
-}
-
-#chat-box {
-    min-height: 350px;
-    max-height: 500px;
-    overflow-y: auto;
-    padding: 18px;
-    background: #F4F6FA;
-    border-radius: 10px;
-    margin-bottom: 18px;
-}
-
-.chat-input-area {
-    display: flex;
-    gap: 10px;
-}
-
-#user-input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px;
-    border: 1px solid #D7DEE8;
-    border-radius: 7px;
-}
-
-#send-btn {
-    background: #176477;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 12px 22px;
-    cursor: pointer;
-}
-
-.clear-chat-btn {
-    margin-top: 15px;
-    padding: 9px 15px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-.bot-message,
-.user-message {
-    padding: 12px 15px;
-    margin-bottom: 12px;
-    border-radius: 9px;
-    max-width: 85%;
-}
-
-.bot-message {
-    background: #DCEEF1;
-    color: #151F40;
-}
-
-.user-message {
-    background: #176477;
-    color: white;
-    margin-left: auto;
-}
-
-/* REMINDERS */
-
-.reminders-container {
-    max-width: 850px;
-}
-
-/* PROGRESS */
-
 .progress-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1233,253 +1036,46 @@ body {
     transition: width 0.4s ease;
 }
 
-/* RESPONSIVE DESIGN */
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 900px) {
     .planner-container {
         grid-template-columns: 1fr;
     }
-
-    .progress-container {
-        grid-template-columns: 1fr;
-    }
 }
 
-@media (max-width: 700px) {
-    .dashboard-layout {
-        flex-direction: column;
+@media (max-width: 768px) {
+    .dashboard-cards,
+    .dashboard-details {
+        grid-template-columns: 1fr;
     }
 
-    .sidebar {
-        width: 100%;
-        min-height: auto;
+    .resources-container {
+        grid-template-columns: 1fr;
     }
 
-    .dashboard-main {
-        padding: 18px;
-    }
-
-    .calendar-date {
-        min-height: 42px;
-        padding: 9px 2px;
-        font-size: 13px;
-    }
-
-    .chat-input-area {
+    .announcement-heading,
+    .resources-heading {
+        align-items: flex-start;
         flex-direction: column;
     }
 }
 
 /* =================================
-   SIDEBAR NAVIGATION FIX
+   MOBILE SIDEBAR MENU
 ================================= */
 
-.sidebar {
-    width: 260px;
-    min-width: 260px;
-    flex: 0 0 260px;
-    min-height: 100vh;
-    background: #151F40;
-    color: #FFFFFF;
-    padding: 28px 18px;
-    display: flex;
-    flex-direction: column;
-}
-
-.sidebar-logo {
-    margin-bottom: 35px;
-    padding: 0 10px;
-}
-
-.sidebar-logo h2 {
-    color: #FFFFFF;
-    font-size: 23px;
-    white-space: nowrap;
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-}
-
-.sidebar-nav a {
-    display: block;
-    width: 100%;
-    padding: 13px 14px;
-    color: #CBD5E1 !important;
-    text-decoration: none !important;
-    font-size: 15px;
-    border-radius: 8px;
-    transition: 0.2s ease;
-}
-
-.sidebar-nav a:hover {
-    background: #263653;
-    color: #FFFFFF !important;
-}
-
-.sidebar-nav a.active {
-    background: #176477;
-    color: #FFFFFF !important;
-    font-weight: bold;
-}
-
-.logout-btn {
-    display: block;
-    margin-top: auto;
-    padding: 13px 14px;
-    color: #FFFFFF !important;
-    text-decoration: none !important;
-    border-radius: 8px;
-}
-
-.logout-btn:hover {
-    background: #263653;
-}
-
 @media (max-width: 700px) {
-    .sidebar {
-        width: 100%;
-        min-width: 100%;
-        min-height: auto;
-    }
 
-    .sidebar-nav {
-        gap: 5px;
-    }
-}
-
-/* CALENDAR EVENT INDICATORS */
-
-.calendar-event-dots {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    margin-top: 6px;
-}
-
-.event-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.deadline-dot {
-    background: #176477;
-}
-
-.assignment-dot {
-    background: #E69A35;
-}
-
-.reminder-dot {
-    background: #8957C8;
-}
-
-/* UPCOMING CALENDAR EVENTS */
-
-.calendar-event-card {
-    padding: 14px;
-    margin: 12px 0;
-    border-radius: 9px;
-    background: #F4F6FA;
-    border-left: 4px solid #176477;
-}
-
-.calendar-event-card.assignment {
-    border-left-color: #E69A35;
-}
-
-.calendar-event-card.reminder {
-    border-left-color: #8957C8;
-}
-
-.calendar-event-label {
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    color: #176477;
-}
-
-.calendar-event-card.assignment .calendar-event-label {
-    color: #B66C12;
-}
-
-.calendar-event-card.reminder .calendar-event-label {
-    color: #8957C8;
-}
-
-.calendar-event-card h4 {
-    margin: 7px 0;
-}
-
-.calendar-event-card p {
-    margin: 5px 0;
-}
-
-.deadline-delete-btn {
-    margin-top: 8px;
-    padding: 7px 12px;
-    border: 0;
-    border-radius: 6px;
-    cursor: pointer;
-    background: #FCE8E8;
-    color: #B42318;
-}
-/* COLLAPSIBLE SIDEBAR */
-
-.dashboard-layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-.sidebar {
-    transition: width 0.3s ease, min-width 0.3s ease,
-                flex-basis 0.3s ease, padding 0.3s ease;
-    overflow: hidden;
-}
-
-.dashboard-layout.sidebar-collapsed .sidebar {
-    width: 0;
-    min-width: 0;
-    flex-basis: 0;
-    padding-left: 0;
-    padding-right: 0;
-}
-
-.dashboard-main {
-    flex: 1;
-    min-width: 0;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.menu-toggle {
-    background: #176477;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 9px 13px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.menu-toggle:hover {
-    background: #124D5C;
-}
-
-@media (max-width: 700px) {
     .dashboard-layout {
         position: relative;
+        flex-direction: column;
     }
 
+    /* Sidebar */
     .dashboard-layout .sidebar {
         position: fixed;
         top: 0;
@@ -1487,14 +1083,113 @@ body {
         height: 100vh;
         width: 260px;
         min-width: 260px;
-        z-index: 1000;
+        flex: 0 0 260px;
+        padding: 75px 18px 28px;
+        z-index: 2000;
+        overflow-y: auto;
+        transform: translateX(0);
         transition: transform 0.3s ease;
+        background: #151F40;
     }
 
+    /* Hide sidebar */
     .dashboard-layout.sidebar-collapsed .sidebar {
         width: 260px;
         min-width: 260px;
-        padding: 28px 18px;
+        flex-basis: 260px;
+        padding: 75px 18px 28px;
         transform: translateX(-100%);
+    }
+
+    /* Hamburger button always visible */
+    .menu-toggle {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 3001;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #176477;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .dashboard-main {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .dashboard-header {
+        padding-left: 55px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-header h2 {
+        font-size: 21px;
+    }
+}
+
+/* =================================
+   SMALL PHONES
+================================= */
+
+@media (max-width: 480px) {
+
+    .calendar-container {
+        padding: 12px;
+    }
+
+    .calendar-grid,
+    .calendar-weekdays {
+        gap: 4px;
+    }
+
+    .calendar-date {
+        min-height: 42px;
+        padding: 7px 2px;
+        font-size: 12px;
+    }
+
+    .calendar-day,
+    .calendar-weekdays div {
+        font-size: 11px;
+    }
+
+    .calendar-header h3 {
+        font-size: 16px;
+    }
+
+    .planner-form,
+    .planner-sessions {
+        padding: 16px;
+    }
+
+    .welcome-section {
+        padding: 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .ai-chat-input,
+    .chat-input-area {
+        flex-wrap: wrap;
+    }
+
+    .ai-chat-input button,
+    #send-btn {
+        width: 100%;
+    }
+
+    .reminder-item {
+        flex-wrap: wrap;
     }
 }
